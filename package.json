@@ -1,0 +1,13 @@
+{
+  "name": "zenith-html-to-pptx",
+  "version": "1.0.0",
+  "description": "HTML to editable PPTX conversion",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0",
+    "cheerio": "^1.0.0"
+  }
+}

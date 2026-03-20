@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="ko-KR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+  <title>Zenith 시스템 리뉴얼 방향 정의</title>
+  <style>
+    body { margin: 0; background: #f8fafc; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 32px 0 48px; }
+    .slide { width: 1280px; height: 720px; display: flex; font-family: "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #0f172a; position: relative; overflow: hidden; background: #ffffff; box-shadow: 0 18px 45px rgba(15,23,42,0.08); border-radius: 18px; }
+    .muted { color: #475569; }
+    .hairline { background: #e2e8f0; }
+    .chip { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .iconBox { width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; background: #f8fafc; }
+    .kpiDot, .dot { width: 10px; height: 10px; border-radius: 3px; background: #0f172a; }
+    .dot2 { width: 10px; height: 10px; border-radius: 3px; background: #94a3b8; }
+    .pill { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9999px; }
+    .item { border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .itemAlt { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+    .menuItem { border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .menuItemAlt { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+    .misCard { border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; }
+    .badge { width: 28px; height: 28px; border-radius: 10px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+    .miniTag { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9999px; }
+    .riskBar { height: 7px; border-radius: 9999px; background: #f1f5f9; border: 1px solid #e2e8f0; overflow: hidden; }
+    .riskFill { height: 100%; background: #0f172a; }
+    .tinyBullet { width: 7px; height: 7px; border-radius: 2px; background: #0f172a; margin-top: 6px; }
+    .tinyBullet2 { width: 7px; height: 7px; border-radius: 2px; background: #94a3b8; margin-top: 6px; }
+    .flowStep { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .flowStepAlt { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .node { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .nodeAlt { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .railLabel { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .pillDark { background: #0f172a; color: #ffffff; border-radius: 9999px; }
+    .kbd { background: #0f172a; color: #ffffff; border-radius: 10px; }
+    .arrowBox { border: 1px dashed #cbd5e1; border-radius: 14px; background: #ffffff; }
+    .stepCard { border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; }
+    .stepCardAlt { border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; }
+    .qCard { border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; }
+    .qCardAlt { border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; }
+    .bar { height: 9px; border-radius: 9999px; background: #f1f5f9; border: 1px solid #e2e8f0; overflow: hidden; }
+    .fill { height: 100%; background: #0f172a; }
+    .timelineTrack { height: 9px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 9999px; }
+    .milestone { width: 14px; height: 14px; border-radius: 4px; background: #0f172a; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #e2e8f0; }
+    .impactHigh { background: #0f172a; color: #ffffff; border-radius: 9999px; }
+    .impactMed { background: #0f172a; color: #ffffff; border-radius: 9999px; opacity: 0.86; }
+  </style>
+</head>
+<body>
+
+<!-- ========== SLIDE 1: Cover ========== -->
+<div class="slide">
+  <div class="h-full" style="width:18px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col px-14" style="padding-top:38px;padding-bottom:34px;">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-8">
+        <div class="flex items-center">
+          <div class="rounded-lg flex items-center justify-center" style="width:40px;height:40px;background:#0f172a;">
+            <i class="fa-solid fa-chart-line text-white" style="font-size:16px;"></i>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm font-bold tracking-wide" style="letter-spacing:0.08em;">ZENITH</p>
+            <p class="text-xs muted" style="line-height:1.2;">Internal Ads Platform</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <div class="chip rounded-full px-3" style="padding-top:4px;padding-bottom:4px;"><p class="text-xs font-semibold">기획서</p></div>
+          <div class="chip rounded-full px-3" style="padding-top:4px;padding-bottom:4px;"><p class="text-xs font-semibold">System Renewal</p></div>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="text-xs muted" style="line-height:1.2;">문서 버전</p>
+        <p class="text-sm font-semibold" style="line-height:1.2;">v1.0</p>
+      </div>
+    </div>
+    <div class="hairline" style="height:1px;margin-top:18px;"></div>
+    <div class="flex-1 flex flex-col justify-center" style="min-height:0;">
+      <div class="max-w-4xl">
+        <p class="text-sm font-semibold" style="color:#1e293b;">Zenith 시스템 리뉴얼 방향 정의</p>
+        <p class="font-extrabold leading-tight" style="margin-top:12px;font-size:52px;letter-spacing:-0.02em;">업무 흐름 중심 플랫폼<br><span style="color:#0f172a;">재설계</span></p>
+        <div class="flex items-start" style="margin-top:18px;">
+          <div style="width:9px;height:9px;background:#0f172a;border-radius:2px;margin-top:7px;"></div>
+          <div class="ml-4">
+            <p class="font-medium muted" style="font-size:18px;line-height:1.5;">광고 운영·CRM·랜딩 자동화를 하나로,<br>운영 효율과 확장성을 동시에 확보하는 리뉴얼 전략</p>
+          </div>
+        </div>
+        <div class="flex space-x-3" style="margin-top:20px;">
+          <div class="rounded-lg border" style="border-color:#e2e8f0;background:#ffffff;padding:10px 14px;">
+            <p class="text-xs muted" style="line-height:1.2;">핵심 목표</p>
+            <p class="text-sm font-semibold" style="line-height:1.2;margin-top:4px;">구조 재정의 · UX 개선</p>
+          </div>
+          <div class="rounded-lg border" style="border-color:#e2e8f0;background:#ffffff;padding:10px 14px;">
+            <p class="text-xs muted" style="line-height:1.2;">핵심 개선</p>
+            <p class="text-sm font-semibold" style="line-height:1.2;margin-top:4px;">권한 체계 · 랜딩 자동화</p>
+          </div>
+          <div class="rounded-lg border" style="border-color:#e2e8f0;background:#ffffff;padding:10px 14px;">
+            <p class="text-xs muted" style="line-height:1.2;">대상</p>
+            <p class="text-sm font-semibold" style="line-height:1.2;margin-top:4px;">병의원 광고 운영 전 과정</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding-top:14px;">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-3 flex items-center justify-between">
+        <div class="flex items-center" style="column-gap:28px;">
+          <div><p class="text-xs muted" style="line-height:1.2;">작성자</p><p class="text-sm font-semibold" style="line-height:1.2;margin-top:4px;">Product Owner</p></div>
+          <div><p class="text-xs muted" style="line-height:1.2;">작성일</p><p class="text-sm font-semibold" style="line-height:1.2;margin-top:4px;">2026</p></div>
+          <div style="max-width:620px;"><p class="text-xs muted" style="line-height:1.2;">태그라인</p><p class="text-sm font-semibold" style="line-height:1.25;margin-top:4px;">광고 운영·CRM·랜딩 자동화를 하나로, 업무 흐름 중심 플랫폼 재설계</p></div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <i class="fa-regular fa-circle-check" style="color:#0f172a;"></i>
+          <p class="text-xs muted">Confidential · Internal Use Only</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:30px;bottom:70px;width:14px;height:14px;background:#0f172a;border-radius:3px;"></div>
+  <div style="position:absolute;right:60px;bottom:98px;width:10px;height:10px;background:#94a3b8;border-radius:3px;"></div>
+</div>
+
+<!-- ========== SLIDE 2: Zenith 소개 (AS-IS) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;">
+              <i class="fa-solid fa-layer-group" style="font-size:12px;color:#ffffff;"></i>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">System Renewal · Overview</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">프로젝트 개요</p></div>
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">WHAT</p></div>
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">v1.0</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">Zenith 소개 (AS-IS)</p>
+          <p class="mt-1 muted text-xs">병의원 광고 운영을 위한 <span class="font-semibold" style="color:#0f172a;">통합 내부 플랫폼</span> — 캠페인부터 정산까지 한 시스템에서 운영</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="text-xs muted">범위</p>
+        <p class="text-sm font-semibold">광고 운영 전 과정</p>
+        <div class="mt-1 flex items-center justify-end space-x-2">
+          <div class="kpiDot"></div>
+          <p class="text-xs muted">현행 기능/역할을 한 장으로 요약</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 items-stretch justify-center">
+      <div class="card w-full p-6" style="max-width:980px;">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center">
+            <div class="iconBox"><i class="fa-solid fa-bullseye" style="font-size:13px;color:#0f172a;"></i></div>
+            <div class="ml-2">
+              <p class="text-xs font-extrabold muted" style="letter-spacing:0.12em;">WHAT</p>
+              <p class="text-base font-extrabold">병의원 광고 운영 통합 플랫폼</p>
+            </div>
+          </div>
+          <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">AS-IS</p></div>
+        </div>
+        <div class="mt-3 grid grid-cols-12 gap-4">
+          <div class="col-span-7">
+            <div class="space-y-3">
+              <div class="flex items-start">
+                <div class="mt-1.5" style="width:7px;height:7px;background:#0f172a;border-radius:2px;"></div>
+                <div class="ml-2">
+                  <p class="text-sm font-semibold">광고 매체 운영 · 랜딩 운영 · 리드 수집 · 성과 분석 · 정산</p>
+                  <p class="text-xs mt-1 muted">Meta/Google/Kakao/TikTok 등 주요 매체 연동 데이터를 기반으로 캠페인 운영과 성과를 일원화</p>
+                </div>
+              </div>
+              <div class="rounded-xl p-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+                <p class="text-xs font-semibold">현재 운영 형태</p>
+                <div class="mt-2 grid grid-cols-3 gap-2">
+                  <div class="rounded-lg px-2 py-2" style="background:#ffffff;border:1px solid #e2e8f0;"><p class="text-xs font-semibold">광고 운영 플랫폼</p><p class="text-xs mt-1 muted">캠페인/세트/자동화</p></div>
+                  <div class="rounded-lg px-2 py-2" style="background:#ffffff;border:1px solid #e2e8f0;"><p class="text-xs font-semibold">리드 관리 CRM</p><p class="text-xs mt-1 muted">유입 DB/상담 연계</p></div>
+                  <div class="rounded-lg px-2 py-2" style="background:#ffffff;border:1px solid #e2e8f0;"><p class="text-xs font-semibold">정산/회계 모듈</p><p class="text-xs mt-1 muted">광고비 정산/지출</p></div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <i class="fa-regular fa-circle-check" style="color:#0f172a;"></i>
+                <p class="text-xs muted">다음 슬라이드: 리뉴얼 배경(문제)과 목표(TO-BE) 정리</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-5">
+            <div class="rounded-xl p-3" style="background:#ffffff;border:1px solid #e2e8f0;">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-extrabold" style="letter-spacing:0.08em;">MODULES</p>
+                <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">현재 포함 기능 (6)</p></div>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-rocket mr-2" style="color:#0f172a;"></i>캠페인 운영</p><p class="text-xs mt-1 muted">캠페인/세트 관리</p></div>
+                <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-window-maximize mr-2" style="color:#0f172a;"></i>랜딩/이벤트</p><p class="text-xs mt-1 muted">페이지/이벤트 운영</p></div>
+                <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-address-card mr-2" style="color:#0f172a;"></i>리드(DB)</p><p class="text-xs mt-1 muted">수집/조회/다운로드</p></div>
+                <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-gears mr-2" style="color:#0f172a;"></i>자동화</p><p class="text-xs mt-1 muted">룰/예산/스케줄</p></div>
+                <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-chart-simple mr-2" style="color:#0f172a;"></i>성과 분석</p><p class="text-xs mt-1 muted">리포트/대시보드</p></div>
+                <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-receipt mr-2" style="color:#0f172a;"></i>정산/회계</p><p class="text-xs mt-1 muted">광고비 정산/지출</p></div>
+              </div>
+            </div>
+            <div class="mt-3 rounded-xl p-3" style="background:#ffffff;border:1px solid #e2e8f0;">
+              <div class="flex items-start">
+                <div class="rounded-lg flex items-center justify-center" style="width:22px;height:22px;background:#0f172a;"><i class="fa-solid fa-plug" style="font-size:9px;color:#ffffff;"></i></div>
+                <div class="ml-2">
+                  <p class="text-xs font-semibold">데이터 연동</p>
+                  <p class="text-xs mt-0.5 muted">주요 매체 API 연동 + 일부 매체 수동 입력(기타 매체)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Scope: Ads · Landing · Leads · Billing</p></div>
+          <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Next: WHY &amp; GOALS</p></div>
+        </div>
+        <p class="text-xs muted">2 / 14</p>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:120px;top:50px;width:12px;height:12px;background:#0f172a;border-radius:3px;"></div>
+  <div style="position:absolute;right:96px;top:76px;width:9px;height:9px;background:#94a3b8;border-radius:3px;"></div>
+</div>
+
+<!-- ========== SLIDE 3: 리뉴얼 배경 및 목표 ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col px-14" style="padding-top:18px;padding-bottom:14px;">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:34px;height:34px;background:#0f172a;"><i class="fa-solid fa-flag-checkered text-white" style="font-size:12px;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold tracking-wide" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted" style="line-height:1.15;">System Renewal · WHY &amp; GOALS</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip rounded-full px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">프로젝트 개요</p></div>
+            <div class="chip rounded-full px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">WHY</p></div>
+            <div class="chip rounded-full px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">GOALS</p></div>
+            <div class="chip rounded-full px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">v1.0</p></div>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <p class="font-extrabold" style="letter-spacing:-0.02em;font-size:30px;line-height:1.05;">리뉴얼 배경 및 목표</p>
+          <p class="mt-1 muted" style="font-size:12px;line-height:1.2;"><span>현재의 구조적 문제(WHY)를</span> <span class="font-semibold" style="color:#0f172a;">업무 흐름 중심</span> <span>의 목표(GOALS)로 해소</span></p>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="text-xs muted">핵심 프레이밍</p>
+        <p class="text-sm font-semibold" style="line-height:1.15;">Pain Points → Design Goals</p>
+        <div class="mt-1 flex items-center justify-end space-x-2">
+          <div class="dot" style="width:8px;height:8px;"></div>
+          <p class="text-xs muted" style="line-height:1.15;">분할 구성으로 720px 내 수용</p>
+        </div>
+      </div>
+    </div>
+    <div class="hairline" style="height:1px;margin-top:10px;"></div>
+    <div class="flex-1 min-h-0 flex" style="margin-top:12px;column-gap:16px;">
+      <div class="card flex-1 min-h-0 flex flex-col" style="padding:14px;">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center">
+            <div class="iconBox" style="width:34px;height:34px;border-radius:11px;"><i class="fa-solid fa-circle-question" style="color:#0f172a;font-size:15px;"></i></div>
+            <div class="ml-3"><p class="text-xs font-extrabold muted" style="letter-spacing:0.12em;line-height:1.1;">WHY</p><p class="text-lg font-extrabold" style="line-height:1.1;">리뉴얼 추진 배경</p></div>
+          </div>
+          <div class="pill px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">Pain Points (5)</p></div>
+        </div>
+        <div class="mt-3 space-y-2 flex-1 min-h-0">
+          <div class="itemAlt p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:24px;height:24px;background:#0f172a;"><p class="text-xs font-extrabold text-white">1</p></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">시스템 목적 혼합</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">광고 운영 · CRM · 내부 재무가 한 플랫폼에 혼재</p></div></div></div>
+          <div class="item p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:24px;height:24px;background:#0f172a;"><p class="text-xs font-extrabold text-white">2</p></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">메뉴–업무 흐름 불일치</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">기능 중심 IA로 탐색/학습 비용 증가, 흐름 단절</p></div></div></div>
+          <div class="itemAlt p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:24px;height:24px;background:#0f172a;"><p class="text-xs font-extrabold text-white">3</p></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">랜딩 제작 개발 의존</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">제작/수정 시 개발 리소스 필요 → 속도 저하</p></div></div></div>
+          <div class="item p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:24px;height:24px;background:#0f172a;"><p class="text-xs font-extrabold text-white">4</p></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">계정/권한 체계 미흡</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">조직 단위 부재, Role-only 권한, 접근 정책 불일치</p></div></div></div>
+          <div class="itemAlt p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:24px;height:24px;background:#0f172a;"><p class="text-xs font-extrabold text-white">5</p></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">광고 무관 재무 기능 혼합</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">범위 혼선으로 구조 복잡도 증가, 운영 통제 어려움</p></div></div></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+          <div class="flex items-center space-x-2"><div class="dot2" style="width:8px;height:8px;"></div><p class="text-xs muted" style="line-height:1.2;">요약: 기능 확장에 비해 <span class="font-semibold" style="color:#0f172a;">구조/정책 설계</span>가 뒤처짐</p></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-arrow-right" style="color:#94a3b8;font-size:12px;"></i><p class="text-xs muted" style="line-height:1.2;">→ GOALS로 해소</p></div>
+        </div>
+      </div>
+      <div class="card flex-1 min-h-0 flex flex-col" style="padding:14px;">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center">
+            <div class="iconBox" style="width:34px;height:34px;border-radius:11px;"><i class="fa-solid fa-bullseye" style="color:#0f172a;font-size:15px;"></i></div>
+            <div class="ml-3"><p class="text-xs font-extrabold muted" style="letter-spacing:0.12em;line-height:1.1;">GOALS</p><p class="text-lg font-extrabold" style="line-height:1.1;">프로젝트 목표</p></div>
+          </div>
+          <div class="pill px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">TO-BE (5)</p></div>
+        </div>
+        <div class="mt-3 grid grid-cols-1 gap-2 flex-1 min-h-0">
+          <div class="itemAlt p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:26px;height:26px;background:#0f172a;"><i class="fa-solid fa-sitemap text-white" style="font-size:11px;"></i></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">시스템 구조 재정의</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">업무 흐름 중심 IA + 모듈 경계 명확화</p></div></div></div>
+          <div class="item p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:26px;height:26px;background:#0f172a;"><i class="fa-solid fa-wand-magic-sparkles text-white" style="font-size:11px;"></i></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">UI/UX 개선</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">탐색 비용 최소화, 작업 컨텍스트 유지</p></div></div></div>
+          <div class="itemAlt p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:26px;height:26px;background:#0f172a;"><i class="fa-solid fa-gauge-high text-white" style="font-size:11px;"></i></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">광고 운영 효율 향상</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">표준 입력/연동 구조로 운영 지표 품질 개선</p></div></div></div>
+          <div class="item p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:26px;height:26px;background:#0f172a;"><i class="fa-solid fa-layer-group text-white" style="font-size:11px;"></i></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">랜딩 제작 자동화</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">템플릿 기반 생성/배포로 실험 속도 개선</p></div></div></div>
+          <div class="itemAlt p-3"><div class="flex items-start"><div class="rounded-lg flex items-center justify-center" style="width:26px;height:26px;background:#0f172a;"><i class="fa-solid fa-user-shield text-white" style="font-size:11px;"></i></div><div class="ml-3"><p class="text-sm font-semibold" style="line-height:1.15;">계정·권한 체계 정비</p><p class="text-xs muted mt-0.5" style="line-height:1.25;">Organization → User → Role → Permission 기반</p></div></div></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+          <div class="flex items-center space-x-2"><div class="dot" style="width:8px;height:8px;"></div><p class="text-xs muted" style="line-height:1.2;">산출물: <span class="font-semibold" style="color:#0f172a;">업무 흐름형 IA</span> + 랜딩 자동화 + 권한 모델</p></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-circle-info" style="color:#94a3b8;font-size:12px;"></i><p class="text-xs muted" style="line-height:1.2;">3 / 14</p></div>
+        </div>
+      </div>
+    </div>
+    <div style="padding-top:8px;">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="flex items-center justify-between" style="margin-top:6px;">
+        <div class="flex items-center space-x-3">
+          <div class="chip rounded-full px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">WHY: 혼합/불일치/의존/권한/범위</p></div>
+          <div class="chip rounded-full px-3" style="padding-top:2px;padding-bottom:2px;"><p class="text-xs font-semibold">GOALS: 구조·UX·효율·자동화·권한</p></div>
+        </div>
+        <p class="text-xs muted">3 / 14 · Confidential · Internal Use Only</p>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:110px;top:56px;width:12px;height:12px;background:#0f172a;border-radius:3px;"></div>
+  <div style="position:absolute;right:86px;top:82px;width:9px;height:9px;background:#94a3b8;border-radius:3px;"></div>
+</div>
+
+<!-- ========== SLIDE 4: 현재 시스템 분석 (AS-IS) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-microscope" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">AS-IS Analysis</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">현재 시스템 분석</p></div>
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">AS-IS</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">현재 시스템 분석 (AS-IS)</p>
+          <p class="mt-1 muted text-xs">기능이 한 덩어리로 묶인 구조 — 도메인 경계 약함, 변경 영향 큼</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">4 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0">
+      <div class="card flex-1 p-4 mr-4" style="min-width:0;">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">MODULES</p>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-rocket mr-2" style="color:#0f172a;"></i>광고관리</p><p class="text-xs mt-1 muted">캠페인/세트</p></div>
+          <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-database mr-2" style="color:#0f172a;"></i>DB관리</p><p class="text-xs mt-1 muted">리드/상담</p></div>
+          <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-window-maximize mr-2" style="color:#0f172a;"></i>이벤트관리</p><p class="text-xs mt-1 muted">랜딩/이벤트</p></div>
+          <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-receipt mr-2" style="color:#0f172a;"></i>회계관리</p><p class="text-xs mt-1 muted">정산/지출</p></div>
+          <div class="rounded-lg px-3 py-2" style="background:#f8fafc;border:1px solid #e2e8f0;"><p class="text-xs font-semibold"><i class="fa-solid fa-users mr-2" style="color:#0f172a;"></i>회원관리</p><p class="text-xs mt-1 muted">계정/권한</p></div>
+        </div>
+      </div>
+      <div class="card flex-1 p-4 mr-4" style="min-width:0;">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">INTEGRATION</p>
+        <div class="mt-2 rounded-xl p-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+          <p class="text-xs font-semibold">Single Menu / UI Shell → Single DB</p>
+          <p class="text-xs mt-1 muted">광고·리드·이벤트·회계·회원이 동일 DB/UI 공유 → 변경 영향 범위 큼</p>
+        </div>
+      </div>
+      <div class="card flex-1 p-4" style="min-width:0;">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">ISSUES</p>
+        <div class="mt-2 space-y-2">
+          <div class="flex items-start"><div class="tinyBullet flex-shrink-0"></div><p class="text-xs muted ml-2">도메인 경계 모호</p></div>
+          <div class="flex items-start"><div class="tinyBullet flex-shrink-0"></div><p class="text-xs muted ml-2">공유 결합으로 blast radius 증가</p></div>
+          <div class="flex items-start"><div class="tinyBullet flex-shrink-0"></div><p class="text-xs muted ml-2">확장 시 변경 리스크 높음</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">AS-IS: Monolithic</p></div><p class="text-xs muted">4 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 5: 실제 광고 운영 업무 흐름 (7단계) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-route" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Workflow</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">실제 업무 흐름</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">실제 광고 운영 업무 흐름 (7단계)</p>
+          <p class="mt-1 muted text-xs">업무 흐름을 기준으로 모듈 재정렬 → 제품 구조가 사용자 인지 모델과 일치</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">5 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 items-center">
+      <div class="flex flex-1 items-center justify-between gap-2">
+        <div class="flowStep flex-1 p-4 text-center"><p class="text-sm font-bold">1</p><p class="text-xs font-semibold mt-1">광고 운영</p><p class="text-xs muted mt-0.5">캠페인·소재</p></div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="flowStepAlt flex-1 p-4 text-center"><p class="text-sm font-bold">2</p><p class="text-xs font-semibold mt-1">랜딩 페이지</p><p class="text-xs muted mt-0.5">제작·배포</p></div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="flowStep flex-1 p-4 text-center"><p class="text-sm font-bold">3</p><p class="text-xs font-semibold mt-1">고객 정보 입력</p><p class="text-xs muted mt-0.5">폼 제출</p></div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="flowStepAlt flex-1 p-4 text-center"><p class="text-sm font-bold">4</p><p class="text-xs font-semibold mt-1">리드 생성</p><p class="text-xs muted mt-0.5">DB 적재</p></div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="flowStep flex-1 p-4 text-center"><p class="text-sm font-bold">5</p><p class="text-xs font-semibold mt-1">상담 진행</p><p class="text-xs muted mt-0.5">CRM 연계</p></div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="flowStepAlt flex-1 p-4 text-center"><p class="text-sm font-bold">6</p><p class="text-xs font-semibold mt-1">광고 성과 분석</p><p class="text-xs muted mt-0.5">리포트</p></div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="flowStep flex-1 p-4 text-center"><p class="text-sm font-bold">7</p><p class="text-xs font-semibold mt-1">정산 처리</p><p class="text-xs muted mt-0.5">광고비 정산</p></div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">End-to-end operational workflow</p></div><p class="text-xs muted">5 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 6: 현재 메뉴 구조 및 불일치 포인트 ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-sitemap" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Menu Structure</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">메뉴 구조</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">현재 메뉴 구조 및 불일치 포인트</p>
+          <p class="mt-1 muted text-xs">기능 중심 IA vs 실제 업무 흐름 — 탐색/학습 비용 증가, 흐름 단절</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">6 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 gap-4">
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">AS-IS 메뉴 (기능 중심)</p>
+        <div class="mt-2 space-y-2">
+          <div class="menuItem p-3"><p class="text-xs font-semibold">광고관리</p><p class="text-xs muted mt-0.5">캠페인/세트/자동화</p></div>
+          <div class="menuItemAlt p-3"><p class="text-xs font-semibold">DB관리</p><p class="text-xs muted mt-0.5">리드/조회/다운로드</p></div>
+          <div class="menuItem p-3"><p class="text-xs font-semibold">이벤트관리</p><p class="text-xs muted mt-0.5">랜딩/이벤트 페이지</p></div>
+          <div class="menuItemAlt p-3"><p class="text-xs font-semibold">회계관리</p><p class="text-xs muted mt-0.5">정산/지출</p></div>
+          <div class="menuItem p-3"><p class="text-xs font-semibold">회원관리</p><p class="text-xs muted mt-0.5">계정/권한</p></div>
+        </div>
+      </div>
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">불일치 포인트</p>
+        <div class="mt-2 space-y-2">
+          <div class="itemAlt p-3"><p class="text-xs font-semibold">업무 흐름과 메뉴 순서 불일치</p><p class="text-xs muted mt-0.5">광고→랜딩→리드→상담→성과→정산 순이 아님</p></div>
+          <div class="item p-3"><p class="text-xs font-semibold">관련 기능 분산</p><p class="text-xs muted mt-0.5">한 업무에 여러 메뉴 이동 필요</p></div>
+          <div class="itemAlt p-3"><p class="text-xs font-semibold">탐색 비용 증가</p><p class="text-xs muted mt-0.5">학습 곡선 높음, 컨텍스트 단절</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">→ TO-BE: 업무 흐름 중심 IA</p></div><p class="text-xs muted">6 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 7: Zenith 핵심 문제 정의 (1/2) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-triangle-exclamation" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Pain Points</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">핵심 문제 (1/2)</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">Zenith 핵심 문제 정의 (1/2)</p>
+          <p class="mt-1 muted text-xs">AS-IS 목적·메뉴·권한·제작 프로세스 혼재 → 운영 비용 증가, 확장성 제한</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">7 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 gap-3">
+      <div class="qCard flex-1 p-4">
+        <div class="flex items-start"><div class="badge">1</div><div class="ml-3"><p class="text-sm font-bold">시스템 목적 혼합</p><p class="text-xs muted mt-0.5">광고 운영·CRM·내부 재무가 같은 흐름에 섞여 책임 경계 모호</p></div></div>
+      </div>
+      <div class="qCardAlt flex-1 p-4">
+        <div class="flex items-start"><div class="badge">2</div><div class="ml-3"><p class="text-sm font-bold">메뉴 구조 불일치</p><p class="text-xs muted mt-0.5">업무 흐름과 정보 구조 불일치 → 사용성 저하</p></div></div>
+      </div>
+      <div class="qCard flex-1 p-4">
+        <div class="flex items-start"><div class="badge">3</div><div class="ml-3"><p class="text-sm font-bold">랜딩 개발 의존</p><p class="text-xs muted mt-0.5">랜딩 제작이 개발 병목 → 실행 속도 저하</p></div></div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Pain Points 1–3</p></div><p class="text-xs muted">7 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 8: Zenith 핵심 문제 정의 (2/2) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-triangle-exclamation" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Pain Points</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">핵심 문제 (2/2)</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">Zenith 핵심 문제 정의 (2/2)</p>
+          <p class="mt-1 muted text-xs">권한·재무 혼합으로 보안 리스크 및 정합성 이슈</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">8 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 gap-3">
+      <div class="qCard flex-1 p-4">
+        <div class="flex items-start"><div class="badge">4</div><div class="ml-3"><p class="text-sm font-bold">권한 구조 미흡</p><p class="text-xs muted mt-0.5">조직 단위 격리·세분화 권한 부족 → 보안 리스크</p></div></div>
+      </div>
+      <div class="qCardAlt flex-1 p-4">
+        <div class="flex items-start"><div class="badge">5</div><div class="ml-3"><p class="text-sm font-bold">재무 기능 혼합</p><p class="text-xs muted mt-0.5">정산이 운영 기능과 뒤섞여 정합성·감사 추적 어려움</p></div></div>
+      </div>
+      <div class="arrowBox flex-1 p-4 flex items-center justify-center">
+        <div class="text-center"><i class="fa-solid fa-arrow-right" style="font-size:24px;color:#0f172a;"></i><p class="text-sm font-bold mt-2">Renewal Focus</p><p class="text-xs muted mt-0.5">아키텍처 분리 + 권한 모델 + 랜딩 자동화</p></div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Pain Points 4–5 → Renewal Focus</p></div><p class="text-xs muted">8 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 9: 리뉴얼 방향 (TO-BE 구조/영역별 기능) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-compass" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">TO-BE</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">리뉴얼 방향</p></div>
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Modular</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">리뉴얼 방향 (TO-BE 구조/영역별 기능)</p>
+          <p class="mt-1 muted text-xs">대시보드 중심 모듈화 — 도메인 경계 명확, 변경 영향 최소화</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">9 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0">
+      <div class="card flex-1 p-4 mr-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">TO-BE 영역별 기능</p>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <div class="node p-3"><p class="text-xs font-bold"><i class="fa-solid fa-rocket mr-2" style="color:#0f172a;"></i>광고 운영</p><p class="text-xs muted mt-0.5">캠페인·소재·자동화</p></div>
+          <div class="nodeAlt p-3"><p class="text-xs font-bold"><i class="fa-solid fa-window-maximize mr-2" style="color:#0f172a;"></i>랜딩/이벤트</p><p class="text-xs muted mt-0.5">템플릿·배포</p></div>
+          <div class="nodeAlt p-3"><p class="text-xs font-bold"><i class="fa-solid fa-address-card mr-2" style="color:#0f172a;"></i>리드 관리</p><p class="text-xs muted mt-0.5">수집·상담·CRM</p></div>
+          <div class="node p-3"><p class="text-xs font-bold"><i class="fa-solid fa-receipt mr-2" style="color:#0f172a;"></i>정산 관리</p><p class="text-xs muted mt-0.5">광고비·지출 분리</p></div>
+          <div class="node p-3"><p class="text-xs font-bold"><i class="fa-solid fa-user-shield mr-2" style="color:#0f172a;"></i>계정 관리</p><p class="text-xs muted mt-0.5">Org·권한</p></div>
+        </div>
+      </div>
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">흐름</p>
+        <div class="mt-2 space-y-2">
+          <div class="flex items-center"><div class="dot" style="width:8px;height:8px;"></div><p class="text-xs ml-2">대시보드 → 광고 운영 → 랜딩 배포 → 리드 수집</p></div>
+          <div class="flex items-center"><div class="dot2" style="width:8px;height:8px;"></div><p class="text-xs muted ml-2">성과 분석 → 정산 처리 (도메인별 분리)</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Workflow-driven IA</p></div><p class="text-xs muted">9 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 10: 설계 원칙 및 계정 권한 개선 ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-user-shield" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Permission Architecture</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">설계 원칙</p></div>
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">권한 개선</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">설계 원칙 및 계정 권한 개선</p>
+          <p class="mt-1 muted text-xs">조직 단위로 권한 확장 — 멀티테넌시 + 세분화 권한 동시 만족</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">10 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 gap-4">
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">AS-IS</p>
+        <div class="mt-2 p-3 rounded-xl" style="background:#f8fafc;border:1px solid #e2e8f0;">
+          <p class="text-sm font-semibold">User → Role</p>
+          <p class="text-xs muted mt-0.5">조직 단위 부재, Role-only 권한</p>
+        </div>
+      </div>
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">TO-BE</p>
+        <div class="mt-2 p-3 rounded-xl" style="background:#f8fafc;border:1px solid #e2e8f0;">
+          <p class="text-sm font-semibold">Organization → User → Role → Permission</p>
+          <p class="text-xs muted mt-0.5">Org를 최상위 경계로 접근 제어</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2 flex gap-2">
+      <div class="pillDark px-3 py-1"><p class="text-xs font-semibold">Org A</p></div>
+      <div class="pill px-3 py-1"><p class="text-xs font-semibold">User</p></div>
+      <div class="pill px-3 py-1"><p class="text-xs font-semibold">Role: Operator</p></div>
+      <div class="pill px-3 py-1"><p class="text-xs font-semibold">Operate Campaign · Publish Landing · View Performance</p></div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Multi-tenant boundary + RBAC</p></div><p class="text-xs muted">10 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 11: 랜딩 자동화 도입 (1/2) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-wand-magic-sparkles" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Landing Automation</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">랜딩 자동화 (1/2)</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">랜딩 자동화 도입 (1/2)</p>
+          <p class="mt-1 muted text-xs">요청-개발에서 템플릿-콘텐츠로 전환 → 실행 속도·품질 동시 확보</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">11 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 gap-4">
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">AS-IS</p>
+        <div class="mt-2 flex items-center gap-2">
+          <div class="stepCard p-3 flex-1 text-center"><p class="text-xs font-semibold">영업 요청</p></div>
+          <i class="fa-solid fa-chevron-right muted" style="font-size:10px;"></i>
+          <div class="stepCardAlt p-3 flex-1 text-center"><p class="text-xs font-semibold">디자인 제작</p></div>
+          <i class="fa-solid fa-chevron-right muted" style="font-size:10px;"></i>
+          <div class="stepCard p-3 flex-1 text-center"><p class="text-xs font-semibold">개발 제작</p></div>
+          <i class="fa-solid fa-chevron-right muted" style="font-size:10px;"></i>
+          <div class="stepCardAlt p-3 flex-1 text-center"><p class="text-xs font-semibold">배포</p></div>
+        </div>
+      </div>
+      <div class="card flex-1 p-4">
+        <p class="text-xs font-extrabold muted" style="letter-spacing:0.08em;">TO-BE</p>
+        <div class="mt-2 flex items-center gap-2">
+          <div class="stepCard p-3 flex-1 text-center"><p class="text-xs font-semibold">템플릿 선택</p></div>
+          <i class="fa-solid fa-chevron-right muted" style="font-size:10px;"></i>
+          <div class="stepCardAlt p-3 flex-1 text-center"><p class="text-xs font-semibold">콘텐츠 입력</p></div>
+          <i class="fa-solid fa-chevron-right muted" style="font-size:10px;"></i>
+          <div class="stepCard p-3 flex-1 text-center"><p class="text-xs font-semibold">랜딩 자동 생성</p></div>
+          <i class="fa-solid fa-chevron-right muted" style="font-size:10px;"></i>
+          <div class="stepCardAlt p-3 flex-1 text-center"><p class="text-xs font-semibold">즉시 배포</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Before / After process</p></div><p class="text-xs muted">11 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 12: 랜딩 자동화 도입 (2/2) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-wand-magic-sparkles" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Landing Subsystem</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">랜딩 자동화 (2/2)</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">랜딩 자동화 도입 (2/2)</p>
+          <p class="mt-1 muted text-xs">Editor → Render → Deploy; Lead Form → Lead API → Lead Store</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">12 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 items-center">
+      <div class="card flex-1 p-4">
+        <div class="flex items-center justify-between gap-4">
+          <div class="node p-4 flex-1"><p class="text-xs font-bold">Template Editor</p><p class="text-xs muted mt-0.5">UI</p></div>
+          <i class="fa-solid fa-arrow-right muted"></i>
+          <div class="nodeAlt p-4 flex-1"><p class="text-xs font-bold">Renderer</p><p class="text-xs muted mt-0.5">Service</p></div>
+          <i class="fa-solid fa-arrow-right muted"></i>
+          <div class="node p-4 flex-1"><p class="text-xs font-bold">Static Hosting/CDN</p><p class="text-xs muted mt-0.5">Service</p></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-4">
+          <div class="nodeAlt p-4 flex-1"><p class="text-xs font-bold">Lead Form</p><p class="text-xs muted mt-0.5">Service</p></div>
+          <i class="fa-solid fa-arrow-right muted"></i>
+          <div class="node p-4 flex-1"><p class="text-xs font-bold">Lead API</p><p class="text-xs muted mt-0.5">Service</p></div>
+          <i class="fa-solid fa-arrow-right muted"></i>
+          <div class="nodeAlt p-4 flex-1"><p class="text-xs font-bold">Lead Store</p><p class="text-xs muted mt-0.5">DB</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Landing subsystem architecture</p></div><p class="text-xs muted">12 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 13: 추진 로드맵 (1/2) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-road" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Roadmap</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">추진 로드맵 (1/2)</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">추진 로드맵 (1/2)</p>
+          <p class="mt-1 muted text-xs">분석 → UX 리뉴얼 → 기능 개선 → 자동화 순으로 리스크를 줄이며 단계적 고도화</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">13 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 items-center">
+      <div class="flex flex-1 items-center gap-2">
+        <div class="qCard flex-1 p-4">
+          <div class="flex items-center"><div class="milestone"></div><div class="ml-3"><p class="text-sm font-bold">1Q</p><p class="text-xs font-semibold">시스템 분석</p><p class="text-xs muted mt-0.5">AS-IS 진단, 도메인 경계 정의, 데이터/권한 모델 설계</p></div></div>
+        </div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="qCardAlt flex-1 p-4">
+          <div class="flex items-center"><div class="milestone"></div><div class="ml-3"><p class="text-sm font-bold">2Q</p><p class="text-xs font-semibold">UI/UX 리뉴얼</p><p class="text-xs muted mt-0.5">대시보드/메뉴 구조 정렬, 핵심 흐름 우선 개선</p></div></div>
+        </div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="qCard flex-1 p-4">
+          <div class="flex items-center"><div class="milestone"></div><div class="ml-3"><p class="text-sm font-bold">3Q</p><p class="text-xs font-semibold">기능 개선</p><p class="text-xs muted mt-0.5">리드/성과/정산 분리, 운영 자동화 기반 정리</p></div></div>
+        </div>
+        <i class="fa-solid fa-chevron-right muted" style="font-size:12px;"></i>
+        <div class="qCardAlt flex-1 p-4">
+          <div class="flex items-center"><div class="milestone"></div><div class="ml-3"><p class="text-sm font-bold">4Q</p><p class="text-xs font-semibold">랜딩 자동화</p><p class="text-xs muted mt-0.5">템플릿·콘텐츠 기반 생성, 즉시 배포 및 리드 수집 고도화</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Quarter timeline</p></div><p class="text-xs muted">13 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 14: 기대효과 및 의사결정 (2/2) ========== -->
+<div class="slide">
+  <div class="h-full" style="width:20px;background:#0f172a;"></div>
+  <div class="flex-1 flex flex-col pt-3 pb-3 px-14">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center space-x-8">
+          <div class="flex items-center">
+            <div class="rounded-lg flex items-center justify-center" style="width:32px;height:32px;background:#0f172a;"><i class="fa-solid fa-chart-line" style="font-size:12px;color:#ffffff;"></i></div>
+            <div class="ml-3">
+              <p class="text-sm font-extrabold" style="letter-spacing:0.08em;">ZENITH</p>
+              <p class="text-xs muted">Expected Impact</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">기대효과</p></div>
+            <div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">의사결정</p></div>
+          </div>
+        </div>
+        <div class="mt-1">
+          <p class="text-2xl font-extrabold" style="letter-spacing:-0.02em;">기대효과 및 의사결정 (2/2)</p>
+          <p class="mt-1 muted text-xs">구조 재편과 자동화를 통해 비즈니스 속도 향상</p>
+        </div>
+      </div>
+      <div class="text-right"><p class="text-xs muted">14 / 14</p></div>
+    </div>
+    <div class="mt-2 hairline" style="height:1px;"></div>
+    <div class="mt-3 flex flex-1 min-h-0 gap-3">
+      <div class="card flex-1 p-4">
+        <div class="flex items-start"><div class="iconBox" style="background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.20);"><i class="fa-solid fa-arrow-trend-up" style="color:#16a34a;"></i></div><div class="ml-3"><p class="text-sm font-bold">운영 효율 향상</p><p class="text-xs muted mt-0.5">반복 업무 자동화·표준화로 운영 비용 절감</p></div></div>
+      </div>
+      <div class="card flex-1 p-4">
+        <div class="flex items-start"><div class="iconBox" style="background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.20);"><i class="fa-solid fa-user-check" style="color:#2563eb;"></i></div><div class="ml-3"><p class="text-sm font-bold">사용자 경험 개선</p><p class="text-xs muted mt-0.5">업무 흐름 기반 IA로 학습 비용 감소</p></div></div>
+      </div>
+      <div class="card flex-1 p-4">
+        <div class="flex items-start"><div class="iconBox" style="background:rgba(249,115,22,.10);border-color:rgba(249,115,22,.20);"><i class="fa-solid fa-link" style="color:#f97316;"></i></div><div class="ml-3"><p class="text-sm font-bold">시스템 확장성 확보</p><p class="text-xs muted mt-0.5">도메인 분리로 기능 추가·변경 영향 범위 축소</p></div></div>
+      </div>
+      <div class="card flex-1 p-4">
+        <div class="flex items-start"><div class="iconBox" style="background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.20);"><i class="fa-solid fa-database" style="color:#16a34a;"></i></div><div class="ml-3"><p class="text-sm font-bold">데이터 기반 운영</p><p class="text-xs muted mt-0.5">성과-정산 연결로 의사결정·감사 추적 강화</p></div></div>
+      </div>
+    </div>
+    <div class="pt-2">
+      <div class="hairline" style="height:1px;"></div>
+      <div class="mt-1 flex items-center justify-between"><div class="chip px-3 py-1 rounded-full"><p class="text-xs font-semibold">Impact chain: Architecture clarity → Velocity → Outcomes</p></div><p class="text-xs muted">14 / 14</p></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

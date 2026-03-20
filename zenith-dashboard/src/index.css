@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Zenith Design Tokens - exact hex palette from design library */
+/* Override Tailwind default blue with Zenith hex so blue-* never uses generic palette */
+@theme {
+  --color-blue-50: #003366;
+  --color-blue-100: #F2F5FC;
+  --color-blue-200: #E8EDF8;
+  --color-blue-300: #DCE5F9;
+  --color-blue-400: #1A86C4;
+  --color-blue-500: #003366;
+  --color-blue-600: #002a52;
+  --color-blue-700: #002244;
+  --color-blue-800: #001a33;
+  --color-blue-900: #001122;
+  /* Zenith explicit tokens (preferred) */
+  --color-z-blue-10: #F2F5FC;
+  --color-z-blue-20: #E8EDF8;
+  --color-z-blue-30: #DCE5F9;
+  --color-z-blue-40: #1A86C4;
+  --color-z-blue-50: #003366;
+  /* Neutrals */
+  --color-z-gray-01: #F3F3F3;
+  --color-z-gray-02: #BDBDBD;
+  --color-z-gray-03: #E8EAED;
+  /* Borders/dividers - Zenith spec */
+  --color-z-line: #D9D9D9;
+  --color-z-line-strong: #D1D5DB;
+  /* Backgrounds */
+  --color-z-page: #F0F2F5;       /* main page - very light cool gray */
+  --color-z-panel-left: #F8FAFC; /* left panel - slightly tinted */
+  --color-z-panel-right: #FAFAFA;/* right panel - subtle separated */
+  --color-z-input: #F9F9F9;
+  --color-z-panel-left: #F8FAFC;
+  --color-z-panel-right: #FAFAFA;
+  /* Table */
+  --color-z-table-header: #1A2332; /* deep navy/charcoal */
+  /* Typography */
+  --color-z-txt-01: #333333;
+  --color-z-txt-02: #616161;
+  --color-z-txt-03: #8F8F8F;
+  /* Semantic */
+  --color-z-green: #70FF0A;
+  --color-z-green-muted: #2a7d3e;
+  --color-z-red: #FF4242;
+  /* Muted green for KPI positive delta - easier on eyes */
+  --color-z-positive: #2a7d3e;
+  --color-z-red-02: #FFE2E2;
+  --color-z-amber-10: #FFFBEB;
+  --color-z-amber-50: #F59E0B;
+
+  /* Typography */
+  --font-sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+
+  /* Radius - extend default */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 20px;
+  --radius-lg: 8px;
+  --radius-md: 8px;
+
+  /* Spacing (4pt grid) */
+  --spacing-zenith-4: 4px;
+  --spacing-zenith-8: 8px;
+  --spacing-zenith-12: 12px;
+  --spacing-zenith-16: 16px;
+  --spacing-zenith-20: 20px;
+  --spacing-zenith-24: 24px;
+  --spacing-zenith-32: 32px;
+  --spacing-zenith-40: 40px;
+}
+
+/* Zenith CSS custom properties for components */
+:root {
+  --zenith-blue-10: #F2F5FC;
+  --zenith-blue-20: #E8EDF8;
+  --zenith-blue-30: #DCE5F9;
+  --zenith-blue-40: #1A86C4;
+  --zenith-blue-50: #003366;
+  --zenith-issue-green: #70FF0A;
+  --zenith-green-muted: #2a7d3e;
+  --zenith-issue-red-01: #FF4242;
+  --zenith-issue-red-02: #FFE2E2;
+  --zenith-gray-01: #F3F3F3;
+  --zenith-gray-02: #BDBDBD;
+  --zenith-gray-03: #E8EAED;
+  --zenith-line: #D9D9D9;
+  --zenith-line-strong: #D1D5DB;
+  --zenith-page: #F0F2F5;
+  --zenith-panel-left: #F8FAFC;
+  --zenith-panel-right: #FAFAFA;
+  --zenith-table-header: #1A2332;
+  --zenith-input: #F9F9F9;
+  --zenith-txt-01: #333333;
+  --zenith-txt-02: #616161;
+  --zenith-txt-03: #8F8F8F;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--zenith-txt-01);
+}
+
+/* Form controls: use Zenith hex tokens for accent (no default Tailwind blue) */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #003366;
+}
+
+/* Drawer slide transition */
+@keyframes drawer-slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes drawer-slide-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.drawer-enter {
+  animation: drawer-slide-in 0.25s ease-out forwards;
+}
+
+.drawer-backdrop-enter {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-enter {
+  animation: modal-scale-in 0.2s ease-out forwards;
+}
+
+.modal-backdrop-enter {
+  animation: fade-in 0.15s ease-out forwards;
+}
+
+/* Loading skeleton pulse */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast-enter {
+  animation: toast-in 0.2s ease-out forwards;
+}
+
+/* Advertiser panel slide-in from left */
+@keyframes panel-slide-in {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.advertiser-panel-enter {
+  animation: panel-slide-in 0.2s ease-out forwards;
+}
+
+/* Bottom sheet slide up */
+@keyframes sheet-slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-enter {
+  animation: sheet-slide-up 0.25s ease-out forwards;
+}
+
+/* Hide scrollbar for mobile KPI horizontal scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
